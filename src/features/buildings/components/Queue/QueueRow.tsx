@@ -1,5 +1,10 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
+import { IconButton } from "@sito/ui";
+
+// icons
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
 // providers
 import { useGame } from "providers/Game";
@@ -21,7 +26,7 @@ const asClock = (ms: number) => {
 function QueueRow(props: QueueRowProps) {
   const { t } = useTranslation();
 
-  const { collection, entity, queue, active } = props;
+  const { collection, entity, queue, active, onDrop } = props;
 
   const { startedAt, endsAt, action } = queue;
 
@@ -62,8 +67,20 @@ function QueueRow(props: QueueRowProps) {
         <p className="font-merchant text-base text-sail">{entityData?.name}</p>
         <p className="text-sail/60">{t(`_game:${collection}.actions.${action}`)}</p>
         <p className="ml-auto font-merchant text-light-primary tabular-nums">
-          {progress >= 100 ? t("_game:queue.ready") : t("_game:queue.remaining", { time: asClock(remaining) })}
+          {progress >= 100
+            ? t("_game:queue.ready")
+            : t("_game:queue.remaining", { time: asClock(remaining) })}
         </p>
+        {onDrop ? (
+          <IconButton
+            variant="text"
+            size="sm"
+            aria-label={t("_game:queue.drop", { entity: entityData?.name ?? "" })}
+            className="!text-sail/60 hover:!text-error"
+            onClick={() => onDrop(queue.id)}
+            icon={<FontAwesomeIcon icon={faXmark} />}
+          />
+        ) : null}
       </div>
       <div className="w-full h-1 mt-1 bg-sail/20 rounded-full overflow-hidden">
         <div

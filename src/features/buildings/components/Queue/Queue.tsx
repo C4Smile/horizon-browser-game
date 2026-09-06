@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
+import { useMutation } from "@tanstack/react-query";
 
 // icons
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
@@ -6,6 +7,13 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 // components
 import QueueRow from "./QueueRow";
+
+// providers
+import { queryClient, useHorizonApiClient } from "providers/Api";
+import { useAccount } from "providers/Account";
+
+// utils
+import { ReactQueryKeys } from "utils";
 
 // types
 import { BuildingQueueDto } from "../../lib";
@@ -19,6 +27,22 @@ import { QueueProps } from "./types";
  */
 function Queue(props: QueueProps) {
   const { playerQueue, collection, entity } = props;
+
+  const horizonApiClient = useHorizonApiClient();
+  const { account } = useAccount();
+
+  const playerId = account?.horizonUser?.id;
+
+  const drop = useMutation({
+    mutationFn: (queueId: number) =>
+      horizonApiClient.Building.dropFromQueue(Number(playerId), queueId),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: [ReactQueryKeys.BuildingsQueue, playerId] });
+      await queryClient.invalidateQueries({ queryKey: [ReactQueryKeys.Buildings, playerId] });
+    },
+  });
+
+  const onDrop = useCallback((queueId: number) => drop.mutate(queueId), [drop]);
 
   const queue = useMemo<BuildingQueueDto[]>(() => {
     const { data } = playerQueue;
@@ -37,7 +61,13 @@ function Queue(props: QueueProps) {
         <ul className="flex flex-col gap-3 w-full">
           {queue.map((ele, i) => (
             <li key={ele.id} className="w-full">
-              <QueueRow queue={ele} entity={entity} active={i === 0} collection={collection} />
+              <QueueRow
+                queue={ele}
+                entity={entity}
+                active={i === 0}
+                collection={collection}
+                onDrop={i === 0 ? undefined : onDrop}
+              />
             </li>
           ))}
         </ul>

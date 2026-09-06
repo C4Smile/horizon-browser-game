@@ -10,7 +10,7 @@ import { Tooltip } from "../Tooltip";
  * @returns Action component
  */
 function Action(props: ActionProps) {
-  const { id, onClick, icon, tooltip, aria } = props;
+  const { id, onClick, icon, tooltip, aria, disabled } = props;
 
   return (
     <Tooltip content={tooltip}>
@@ -21,6 +21,7 @@ function Action(props: ActionProps) {
         aria-label={aria}
         name={tooltip}
         color="primary"
+        disabled={disabled}
       />
     </Tooltip>
   );

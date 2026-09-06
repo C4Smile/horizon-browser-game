@@ -55,6 +55,20 @@ export class BuildingApiClient extends BaseApiClient<GameBuildingDto> {
   }
 
   /**
+   * @param userId - player id
+   * @param queueId - the order to drop
+   * @returns the raw http response
+   */
+  async dropFromQueue(userId: number, queueId: number): Promise<HttpResponse<{ status: number }>> {
+    return await makeRequest<{ status: number }>(
+      `${this.baseUrl}/queue/${userId}/${queueId}`,
+      "DELETE",
+      null,
+      this.authHeaders(),
+    );
+  }
+
+  /**
    * @param dto - what to enqueue
    * @returns the raw http response
    */

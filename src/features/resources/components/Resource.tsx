@@ -41,7 +41,7 @@ const Resource = (props: ResourceProps) => {
           src={staticUrlPhoto(resourceData?.image ?? "")}
           alt={resourceData?.name}
         />
-        <p className={`font-merchant tabular-nums ${full ? "text-error" : "text-light-primary"}`}>
+        <p className={`font-merchant tabular-nums ${full ? "text-error-light" : "text-light-primary"}`}>
           {Math.floor(inStock)}
         </p>
         <span className="w-full h-0.5 bg-sail/20 rounded-full overflow-hidden">

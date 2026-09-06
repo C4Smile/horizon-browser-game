@@ -30,7 +30,8 @@
       "completed": "{{building}} ya está lista",
       "201": "Encolado correctamente",
       "406": "No hay suficientes recursos",
-      "409": "Cola de edificios llena"
+      "409": "Cola de edificios llena",
+      "412": "Todavía no cumples los requisitos"
     },
     "title": "Edificios",
     "states": {
@@ -64,6 +65,11 @@
         "name": "demoler",
         "aria": "Encola la demolición de {{building}}"
       }
+    },
+    "duration": "{{days}} días",
+    "requires": {
+      "building": "Necesita {{building}} nivel {{level}}",
+      "tech": "Necesita {{tech}} nivel {{level}}"
     }
   },
   "costs": {
@@ -71,7 +77,9 @@
   },
   "queue": {
     "remaining": "listo en {{time}}",
-    "ready": "listo"
+    "ready": "listo",
+    "drop": "Quitar {{entity}} de la cola",
+    "waiting": "en espera"
   },
   "ships": {
     "empty": {

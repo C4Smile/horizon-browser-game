@@ -17,7 +17,7 @@ function Tabs(props: TabsProps) {
   // shrink-0: the dialog that hosts the tabs is a column flex box and would
   // squash this row down to its padding
   return (
-    <ul className="flex shrink-0 gap-4 overflow-x-auto max-w-full pb-1">
+    <ul className="sticky top-0 z-10 flex shrink-0 gap-4 overflow-x-auto max-w-full bg-ocean pb-1">
       {tabs?.map((tab) => (
         <li key={tab.id}>
           <Button

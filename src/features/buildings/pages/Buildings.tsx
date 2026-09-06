@@ -39,7 +39,15 @@ function Buildings() {
 
   const { setNotification } = useNotification();
 
-  const { buildings = [], buildingCosts = [], resources = [], buildingTypes = [] } = useGame();
+  const {
+    buildings = [],
+    buildingCosts = [],
+    buildingReqBuildings = [],
+    buildingReqTechs = [],
+    resources = [],
+    buildingTypes = [],
+    techs = [],
+  } = useGame();
 
   const horizonApiClient = useHorizonApiClient();
 
@@ -72,6 +80,13 @@ function Buildings() {
   }, [playerBuildings]);
 
   const [currentTab, setCurrentTab] = useState(1);
+
+  const { data: stockData } = playerStock;
+
+  const stock = useMemo<Record<number, number>>(() => {
+    if (!stockData || isHttpFailure(stockData)) return {};
+    return Object.fromEntries(stockData.map((row) => [row.resourceId, row.inStock]));
+  }, [stockData]);
 
   //#region Actions
   const build = useEnqueueAction({
@@ -106,20 +121,70 @@ function Buildings() {
     ariaKey: "_game:buildings.actions.demolish.aria",
   });
 
+  /** what the player still owes before this building can be ordered */
+  const missing = useCallback(
+    (building: GameBuildingDto) => {
+      const owed: string[] = [];
+
+      for (const requirement of buildingReqBuildings.filter((r) => r.entityId === building.id)) {
+        const required = buildings.find((b) => b.id === requirement.buildingReqId);
+        const mine = myBuildings.find((b) => b.buildingId === requirement.buildingReqId);
+        if (!required) continue;
+        if (!mine || mine.level < requirement.level)
+          owed.push(
+            t("_game:buildings.requires.building", {
+              building: required.name,
+              level: requirement.level,
+            }),
+          );
+      }
+
+      for (const requirement of buildingReqTechs.filter((r) => r.entityId === building.id)) {
+        const required = techs.find((tech) => tech.id === requirement.techReqId);
+        if (required)
+          owed.push(
+            t("_game:buildings.requires.tech", {
+              tech: required.name,
+              level: requirement.level,
+            }),
+          );
+      }
+
+      return owed;
+    },
+    [buildingReqBuildings, buildingReqTechs, buildings, myBuildings, techs, t],
+  );
+
+  /** whether the stock covers what an order on this building costs */
+  const canPayFor = useCallback(
+    (building: GameBuildingDto, level: number) =>
+      buildingCosts
+        .filter((cost) => cost.entityId === building.id)
+        .every(
+          (cost) =>
+            (stock[cost.resourceId] ?? 0) >=
+            cost.base + cost.base * (level > 0 ? level + 1 : 1) * cost.factor,
+        ),
+    [buildingCosts, stock],
+  );
+
   const actions = useCallback(
     (row: GameBuildingDto) => {
       const found = myBuildings.find((b) => b.buildingId === row.id);
       // a building that is still going up takes no orders: the server would
       // queue an upgrade of a level 0 building
       const busy = !found || found.state !== BuildingState.Working;
+      // an order the player cannot pay for, or whose requirements are not met,
+      // is offered greyed instead of bouncing off the server with a 406
+      const blocked = !!missing(row).length || !canPayFor(row, found?.level ?? 0);
       return [
-        build.action(row, !!found),
-        upgrade.action(row, busy),
+        build.action(row, !!found, blocked),
+        upgrade.action(row, busy, blocked),
         downgrade.action(row, busy || found.level <= 1),
         demolish.action(row, busy || found.level !== 1),
       ];
     },
-    [build, demolish, downgrade, myBuildings, upgrade],
+    [build, canPayFor, demolish, downgrade, missing, myBuildings, upgrade],
   );
 
   //#endregion Actions
@@ -131,18 +196,17 @@ function Buildings() {
     });
   }, [buildingCosts, resources]);
 
-  const { data: stockData } = playerStock;
-
-  const stock = useMemo<Record<number, number>>(() => {
-    if (!stockData || isHttpFailure(stockData)) return {};
-    return Object.fromEntries(stockData.map((row) => [row.resourceId, row.inStock]));
-  }, [stockData]);
-
   const prepareBuilding = useCallback(
     (building: GameBuildingDto): PanelCardProps => {
       const costs = linkedResourcesWithCost.filter((b) => b.entityId === building.id);
       const inPlayer = myBuildings.find((b) => b.buildingId === building.id);
-      const toReturn: PanelCardProps = { ...building, costs, stock };
+      const toReturn: PanelCardProps = {
+        ...building,
+        costs,
+        stock,
+        duration: t("_game:buildings.duration", { days: building.creationTime }),
+        requirements: missing(building),
+      };
 
       if (inPlayer?.state !== undefined) {
         toReturn.state = t(`_game:buildings.states.${inPlayer.state}`);
@@ -152,7 +216,7 @@ function Buildings() {
 
       return toReturn;
     },
-    [linkedResourcesWithCost, myBuildings, stock, t],
+    [linkedResourcesWithCost, missing, myBuildings, stock, t],
   );
 
   useEffect(() => {

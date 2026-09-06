@@ -15,6 +15,8 @@ export default {
         warning: "#fef08a",
         success: "#16a34a",
         error: "#ff0033",
+        // the same warning, legible over the ocean ground (5:1 against #003366)
+        "error-light": "#ff7a86",
       },
       boxShadow: {
         DEFAULT: "0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.02)",

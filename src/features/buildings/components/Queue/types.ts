@@ -15,4 +15,6 @@ export type QueueRowProps = {
   collection: GameCollection;
   entity: "building";
   active: boolean;
+  /** dropping is only offered while the order is still waiting */
+  onDrop?: (queueId: number) => void;
 };

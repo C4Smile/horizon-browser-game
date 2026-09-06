@@ -28,6 +28,8 @@ function PanelCard(props: PanelCardProps) {
     level,
     realLevel,
     stock,
+    duration,
+    requirements = [],
   } = props;
 
   const orders = actions.filter((action) => !action.hidden);
@@ -59,13 +61,22 @@ function PanelCard(props: PanelCardProps) {
           dangerouslySetInnerHTML={{ __html: description }}
         />
 
+        {requirements.length ? (
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-error-light">
+            {requirements.map((requirement) => (
+              <li key={requirement}>{requirement}</li>
+            ))}
+          </ul>
+        ) : null}
+
         <div className="mt-3 pt-3 border-t border-light-primary/25 flex items-center gap-x-5 gap-y-2 flex-wrap">
-          <ul className="flex gap-4">
+          <ul className="flex items-center gap-4">
             {costs?.map((cost) => (
               <li key={cost.id}>
                 <Cost {...cost} level={realLevel} stock={stock?.[cost.resourceId]} />
               </li>
             ))}
+            {duration ? <li className="text-xs text-sail/50">{duration}</li> : null}
           </ul>
           {orders.length ? (
             <ul className="ml-auto flex gap-1">

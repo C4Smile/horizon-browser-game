@@ -16,5 +16,5 @@ export type UseEnqueueActionProps = {
 };
 
 export type UseEnqueueActionResult = {
-  action: (row: GameBuildingDto, hidden?: boolean) => ActionProps;
+  action: (row: GameBuildingDto, hidden?: boolean, disabled?: boolean) => ActionProps;
 };

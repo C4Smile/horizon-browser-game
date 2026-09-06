@@ -57,7 +57,7 @@ export const useEnqueueAction = (props: UseEnqueueActionProps): UseEnqueueAction
   const [itemId, setItemId] = useState<number | null>(null);
 
   const action = useCallback(
-    (row: GameBuildingDto, hidden?: boolean) => {
+    (row: GameBuildingDto, hidden?: boolean, disabled?: boolean) => {
       const isLoading = itemId === row.id && mutateFn.isPending;
       return {
         id: buildingAction,
@@ -66,6 +66,7 @@ export const useEnqueueAction = (props: UseEnqueueActionProps): UseEnqueueAction
           mutateFn.mutate({ buildingId: row.id });
         },
         hidden,
+        disabled,
         icon: (
           <FontAwesomeIcon className="text-xl text-light-primary" icon={isLoading ? faSpinner : icon} />
         ),

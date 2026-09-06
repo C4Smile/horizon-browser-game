@@ -39,7 +39,7 @@ const Cost = (props: CostProps) => {
           src={staticUrlPhoto(resource.image)}
           alt={resource.name}
         />
-        <span className={`font-merchant text-base ${short ? "text-error" : "text-sail"}`}>
+        <span className={`font-merchant text-base ${short ? "text-error-light" : "text-sail"}`}>
           {price}
         </span>
       </span>

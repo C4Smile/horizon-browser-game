@@ -40,10 +40,12 @@
   --sito-ui-color-surface: #003366;
   --sito-ui-color-border: #c69e3b;
 
-  --sito-ui-color-default-text: #2b2926;
-  --sito-ui-color-default-light: #f5f5dc;
-  --sito-ui-color-default-default: #e6e6cb;
-  --sito-ui-color-default-hover: #d8d8bd;
+  /* the default tints are hover washes over a dark panel: solid cream here
+     paints a block that swallows the label */
+  --sito-ui-color-default-text: #f5f5dc;
+  --sito-ui-color-default-light: rgb(245 245 220 / 12%);
+  --sito-ui-color-default-default: rgb(245 245 220 / 18%);
+  --sito-ui-color-default-hover: rgb(245 245 220 / 26%);
 
   --sito-ui-color-primary-text: #2b2926;
   --sito-ui-color-primary-light: rgb(184 134 11 / 10%);
