@@ -26,7 +26,11 @@ const AccountProvider = (props: AccountProviderProps) => {
 
   const horizonApiClient = useHorizonApiClient();
 
-  const [account, setAccount] = useState<AccountDto>({});
+  // seeded from storage so a remount never blanks the session while the
+  // server is asked about it
+  const [account, setAccount] = useState<AccountDto>(
+    () => fromLocal<AccountDto>(config.user, "object") ?? {},
+  );
 
   const logUser = useCallback((data: AccountDto) => {
     setAccount(data);
@@ -39,20 +43,24 @@ const AccountProvider = (props: AccountProviderProps) => {
   }, []);
 
   const logUserFromLocal = useCallback(async () => {
+    const loggedUser = fromLocal<LoggedUserDto>(config.user, "object");
+    if (!loggedUser?.token || !loggedUser.user) return logoutUser();
+
     try {
       const { status } = await horizonApiClient.User.getSession();
-      if (status === 200) {
-        const loggedUser = fromLocal<LoggedUserDto>(config.user, "object");
-        if (loggedUser) {
-          const request = await horizonApiClient.User.fetchOwner(loggedUser.user.id);
-          const horizonUser = await request.json();
-          if (horizonUser) setAccount({ ...loggedUser, horizonUser });
-          else setAccount(loggedUser);
-        }
-      } else logoutUser();
+
+      // only the server turning the token down ends the session. A server that
+      // is down, restarting or answering 500 must not cost the player their
+      // login: the stored session stays and the next attempt refreshes it.
+      if (status === 401 || status === 403) return logoutUser();
+      if (status !== 200) return;
+
+      const request = await horizonApiClient.User.fetchOwner(loggedUser.user.id);
+      const horizonUser = await request.json();
+      setAccount(horizonUser?.id ? { ...loggedUser, horizonUser } : loggedUser);
     } catch (err) {
+      // the request never made it: keep what we have rather than logging out
       console.error(err);
-      logoutUser();
     }
   }, [logoutUser, horizonApiClient.User]);
 
