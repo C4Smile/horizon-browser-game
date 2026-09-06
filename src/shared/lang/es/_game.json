@@ -19,10 +19,10 @@
       "aria": "Abrir el diálogo para la academia"
     },
     "guns": {
-      "name": "Forja",
+      "name": "Armería",
       "id": 3,
-      "tooltip": "Accede a la forja para crear armas.",
-      "aria": "Abrir el diálogo para la forja"
+      "tooltip": "Accede a la armería para crear armas.",
+      "aria": "Abrir el diálogo para la armería"
     }
   },
   "buildings": {
@@ -95,7 +95,7 @@
   },
   "forge": {
     "empty": {
-      "title": "Forja",
+      "title": "Armería",
       "hint": "Los cañones se fabricarán en tandas desde esta pantalla. Aún no está conectada."
     }
   }
