@@ -54,15 +54,15 @@ export const App = () => {
     logUserFromLocal();
   }, [logUserFromLocal]);
 
-  const routes = useMemo(() => {
-    if (!userRole) setLoaded(true);
-    const routes = renderRoutes(sitemap, userRole);
-    if (!userRole)
-      setTimeout(() => {
-        setLoaded(false);
-      }, 1000);
-    return routes;
-  }, [userRole]);
+  // the splash covers the first paint and then leaves. It used to be raised and
+  // lowered from inside the routes memo, which never ran its timeout for a
+  // player whose session was already in storage: the screen stayed white.
+  useEffect(() => {
+    const timeout = setTimeout(() => setLoaded(false), 1000);
+    return () => clearTimeout(timeout);
+  }, []);
+
+  const routes = useMemo(() => renderRoutes(sitemap, userRole), [userRole]);
 
   return (
     <>

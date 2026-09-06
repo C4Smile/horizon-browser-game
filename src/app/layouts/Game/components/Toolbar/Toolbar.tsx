@@ -8,14 +8,15 @@ import Action from "./ToolbarAction";
 import edificios from "assets/images/edificios.png";
 import armeria from "assets/images/armeria.png";
 import investigacion from "assets/images/investigacion.png";
-import flota from "assets/images/flota.png";
+import astillero from "assets/images/astillero.png";
 
 // types
 import { PanelId } from "providers/ActionPanel";
 import { ToolbarActionProps } from "./types";
 
 const actions: PanelId[] = ["buildings", "ships", "techs", "guns"];
-const images = [edificios, flota, investigacion, armeria];
+// keep this in step with `actions`: the shipyard used to wear the fleet's art
+const images = [edificios, astillero, investigacion, armeria];
 
 /**
  * Toolbar
