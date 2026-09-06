@@ -2,6 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * @sito/ui reads its palette from these variables, so the library buttons and
+ * dialogs wear the horizon colors (tailwind.config.js) instead of the sito brand.
+ */
+:root {
+  --sito-ui-color-text: #ffffff;
+  --sito-ui-color-text-muted: #c9c9c9;
+  --sito-ui-color-surface: #003366;
+  --sito-ui-color-border: #c69e3b;
+
+  --sito-ui-color-default-text: #2b2926;
+  --sito-ui-color-default-light: #f5f5dc;
+  --sito-ui-color-default-default: #e6e6cb;
+  --sito-ui-color-default-hover: #d8d8bd;
+
+  --sito-ui-color-primary-text: #2b2926;
+  --sito-ui-color-primary-light: rgb(184 134 11 / 10%);
+  --sito-ui-color-primary-default: #b8860b;
+  --sito-ui-color-primary-hover: #c69e3b;
+
+  --sito-ui-color-secondary-text: #f5f5dc;
+  --sito-ui-color-secondary-light: rgb(0 51 102 / 10%);
+  --sito-ui-color-secondary-default: #003366;
+  --sito-ui-color-secondary-hover: #1a4b7a;
+
+  --sito-ui-color-error-default: #ff0033;
+  --sito-ui-color-error-hover: #d40029;
+  --sito-ui-color-error-light: rgb(255 0 51 / 10%);
+
+  --sito-ui-color-warning-default: #fef08a;
+  --sito-ui-color-warning-hover: #fde047;
+  --sito-ui-color-warning-light: rgb(254 240 138 / 20%);
+
+  --sito-ui-color-success-default: #16a34a;
+  --sito-ui-color-success-hover: #128040;
+  --sito-ui-color-success-light: rgb(22 163 74 / 10%);
+}
+
 .no-bg {
   background: none !important;
 }
@@ -65,8 +103,3 @@ input {
   @apply border-2 border-solid border-black;
 }
 
-.submit {
-  position: relative;
-  padding: 6px 12px;
-  @apply border-2 border-solid border-black;
-}

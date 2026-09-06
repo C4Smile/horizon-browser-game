@@ -1,6 +1,7 @@
 const {
   VITE_APP_NAME,
   VITE_API_URL,
+  VITE_STATIC_URL,
   VITE_THIS_URL,
   // cookies
   VITE_LANGUAGE,
@@ -25,6 +26,8 @@ const {
 export type Config = {
   appName: string;
   apiUrl: string;
+  /** where the catalog pictures are served from, see `staticUrlPhoto` */
+  staticUrl: string;
   thisUrl: string;
   language: string;
   basicKey: string;
@@ -45,6 +48,7 @@ export type Config = {
 const config: Config = {
   appName: VITE_APP_NAME,
   apiUrl: VITE_API_URL,
+  staticUrl: VITE_STATIC_URL || VITE_API_URL,
   thisUrl: VITE_THIS_URL,
   // cookie
   language: VITE_LANGUAGE,

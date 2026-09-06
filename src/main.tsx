@@ -8,13 +8,15 @@ import { NotificationProvider } from "providers/Notification";
 import { GameProvider } from "providers/Game";
 
 // styles
+import "@sito/ui/theme.css";
+import "@sito/ui/styles.css";
 import "./index.css";
 
 // i18
 import "./i18";
 
 // app
-import App from "./App";
+import App from "app/App";
 
 // fonts
 import "@fontsource/poppins";
