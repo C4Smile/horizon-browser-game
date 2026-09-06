@@ -10,6 +10,7 @@ import { queryClient, useHorizonApiClient } from "providers/Api";
 import { useGame } from "providers/Game";
 import { useAccount } from "providers/Account";
 import { useSocket } from "providers/Socket";
+import { useNotification } from "providers/Notification";
 
 // utils
 import { ReactQueryKeys } from "utils";
@@ -35,6 +36,8 @@ function Buildings() {
   const { t } = useTranslation();
 
   const { socket, addEvent } = useSocket();
+
+  const { setNotification } = useNotification();
 
   const { buildings = [], buildingCosts = [], resources = [], buildingTypes = [] } = useGame();
 
@@ -141,12 +144,19 @@ function Buildings() {
 
   useEffect(() => {
     if (socket)
-      addEvent("building.completed", () => {
+      addEvent<number>("building.completed", (buildingId) => {
+        // the gateway sends the catalogue id, the player wants the name
+        const finished = buildings.find((building) => building.id === buildingId);
+        setNotification(
+          t("_game:buildings.notifications.completed", { building: finished?.name ?? "" }),
+          {},
+          "good",
+        );
         queryClient.invalidateQueries({ queryKey: [ReactQueryKeys.Buildings, playerId] });
         queryClient.invalidateQueries({ queryKey: [ReactQueryKeys.BuildingsQueue, playerId] });
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [socket]);
+  }, [socket, buildings]);
 
   return (
     <>

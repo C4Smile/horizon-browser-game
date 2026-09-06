@@ -27,7 +27,7 @@
   },
   "buildings": {
     "notifications": {
-      "building.completed": "Construction completed",
+      "completed": "{{building}} ya está lista",
       "201": "Encolado correctamente",
       "406": "No hay suficientes recursos",
       "409": "Cola de edificios llena"
