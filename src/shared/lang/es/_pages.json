@@ -75,6 +75,13 @@
       "resources": "Recursos",
       "techs": "Tecnologías",
       "techTypes": "Tipos de Tecnologías"
+    },
+    "port": {
+      "title": "Tu puerto",
+      "subtitle": "Lo que tienes en pie y lo que produce cada día.",
+      "standing": "En pie",
+      "empty": "Todavía no has levantado nada. Abre Edificios y empieza por un aserradero.",
+      "income": "Producción por día"
     }
   },
   "players": {

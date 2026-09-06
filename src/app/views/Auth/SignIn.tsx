@@ -75,7 +75,7 @@ function SignIn() {
         className="w-96 max-sm:w-10/12 px-5 flex flex-col gap-3 items-center justify-start m-auto"
       >
         <Logo className={`w-28 h-28 mb-10`} />
-        <h1 className={`w-full text-2xl md:text-3xl mb-5`}>{t("_pages:auth.signIn.title")}</h1>
+        <h1 className="w-full font-merchant font-bold text-3xl md:text-4xl text-light-primary mb-5">{t("_pages:auth.signIn.title")}</h1>
         <div className={`w-full`}>
           <label>{t("_entities:user.email.label")}</label>
           <Controller
@@ -107,7 +107,7 @@ function SignIn() {
           />
           <p className="text-error">{passwordError}</p>
         </div>
-        <Link to={findPath(pageId.recovery)} className={`w-full underline text-left`}>
+        <Link to={findPath(pageId.recovery)} className="w-full text-left text-sm text-sail/70 underline hover:text-sail">
           {t("_pages:auth.signIn.passwordRecovery")}
         </Link>
         <div className="w-full mb-5 flex gap-2">

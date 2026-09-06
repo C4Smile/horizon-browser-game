@@ -68,7 +68,7 @@ function AccountConfirmed() {
           <>
             {validated ? (
               <>
-                <h1 className="text-light-primary text-3xl text-center">
+                <h1 className="font-merchant font-bold text-light-primary text-3xl text-center">
                   {t("_pages:auth.accountConfirmed.title")}
                 </h1>
                 <p className="max-w-64 text-center text-white">

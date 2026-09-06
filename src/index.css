@@ -127,7 +127,25 @@ textarea {
   }
 }
 
-input {
-  @apply border-2 border-solid border-black;
+input:not([type="file"]) {
+  @apply w-full rounded bg-hull/70 border border-sail/25 px-3 py-2 text-sail;
+}
+
+input:not([type="file"]):focus-visible {
+  @apply outline-none border-light-primary;
+}
+
+/* chrome paints its own pale blue over an autofilled field, which reads as a
+   broken input on a dark form */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f5f5dc;
+  -webkit-box-shadow: 0 0 0 1000px #00284f inset;
+  caret-color: #f5f5dc;
+}
+
+label {
+  @apply block mb-1 text-sm text-sail/70;
 }
 

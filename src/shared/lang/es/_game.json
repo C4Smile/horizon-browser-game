@@ -72,5 +72,23 @@
   "queue": {
     "remaining": "listo en {{time}}",
     "ready": "listo"
+  },
+  "ships": {
+    "empty": {
+      "title": "Astillero",
+      "hint": "Aquí botarás barcos cuando el astillero esté en pie y el servidor sepa construirlos. Todavía no."
+    }
+  },
+  "techs": {
+    "empty": {
+      "title": "Academia",
+      "hint": "Las investigaciones se abrirán aquí. De momento el catálogo existe, pero nadie las encola."
+    }
+  },
+  "forge": {
+    "empty": {
+      "title": "Forja",
+      "hint": "Los cañones se fabricarán en tandas desde esta pantalla. Aún no está conectada."
+    }
   }
 }

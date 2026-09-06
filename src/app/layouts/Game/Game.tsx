@@ -16,12 +16,14 @@ const Game = () => {
   return (
     <SocketProvider>
       <ActionPanelProvider>
-        <Header />
+        <div className="min-h-screen flex flex-col bg-ocean text-sail">
+          <Header />
 
-        <main className="screen">
-          <Outlet />
-        </main>
-        <Footer />
+          <main className="screen overflow-y-auto">
+            <Outlet />
+          </main>
+          <Footer />
+        </div>
       </ActionPanelProvider>
     </SocketProvider>
   );

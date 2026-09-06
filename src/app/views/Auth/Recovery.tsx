@@ -76,7 +76,7 @@ function Recovery() {
           />
         </Link>
         <h1
-          className={`w-full text-2xl md:text-3xl text-slate-800 font-bold mb-5 transition-all duration-500 ease-in-out delay-100 ${appear ? "translate-y-0 opacity-100" : "opacity-0 translate-y-1"}`}
+          className={`w-full font-merchant font-bold text-3xl md:text-4xl text-light-primary mb-5 transition-all duration-500 ease-in-out delay-100 ${appear ? "translate-y-0 opacity-100" : "opacity-0 translate-y-1"}`}
         >
           {t("_pages:auth.recovery.title")}
         </h1>

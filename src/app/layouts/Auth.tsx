@@ -30,7 +30,7 @@ function Auth() {
   }, [account, navigate]);
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex h-screen overflow-hidden bg-ocean text-sail">
       <Notification />
       <Outlet />
     </div>

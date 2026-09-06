@@ -82,7 +82,7 @@ function SignUp() {
         className="w-96 max-sm:w-10/12 px-5 flex flex-col gap-2 items-center justify-start m-auto"
       >
         <Logo className={`w-28 h-28 mb-10`} />
-        <h1 className={`w-full text-2xl md:text-3xl mb-5`}>{t("_pages:auth.signUp.title")}</h1>
+        <h1 className="w-full font-merchant font-bold text-3xl md:text-4xl text-light-primary mb-5">{t("_pages:auth.signUp.title")}</h1>
         <div className={`w-full`}>
           <label>{t("_entities:user.email.label")}</label>
           <Controller

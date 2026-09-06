@@ -26,6 +26,9 @@ function Queue(props: QueueProps) {
     return data;
   }, [playerQueue]);
 
+  // an empty queue is not news: it would only leave a hole in the screen
+  if (!playerQueue?.isLoading && !queue.length) return null;
+
   return (
     <section id="queue" className="w-full mb-5">
       {playerQueue?.isLoading ? (
