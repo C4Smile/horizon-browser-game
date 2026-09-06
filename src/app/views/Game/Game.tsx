@@ -8,7 +8,7 @@ import { useAccount } from "providers/Account";
 import { useGame } from "providers/Game";
 
 // features
-import { Queue, BuildingState, PlayerBuildingDto } from "features/buildings";
+import { Queue, BuildingState, PlayerBuildingDto, buildingStateKey } from "features/buildings";
 
 // utils
 import { ReactQueryKeys } from "utils";
@@ -27,7 +27,7 @@ const Game = () => {
 
   const { account } = useAccount();
   const horizonApiClient = useHorizonApiClient();
-  const { buildings = [], resources = [] } = useGame();
+  const { buildings = [], buildingProduces = [], resources = [] } = useGame();
 
   const playerId = account?.horizonUser?.id;
 
@@ -92,7 +92,12 @@ const Game = () => {
                     {t("_accessibility:labels.level")} {mine.level}
                   </span>
                   <span className="ml-auto text-sm text-light-primary/90">
-                    {t(`_game:buildings.states.${mine.state}`)}
+                    {t(
+                      buildingStateKey(
+                        mine.state,
+                        buildingProduces.some((produces) => produces.entityId === mine.buildingId),
+                      ),
+                    )}
                   </span>
                 </li>
               );

@@ -24,7 +24,7 @@ import { Queue } from "../components";
 import { useEnqueueAction } from "../hooks/useEnqueue";
 
 // types
-import { BuildingQueueActions, BuildingState, PlayerBuildingDto } from "../lib";
+import { BuildingQueueActions, BuildingState, PlayerBuildingDto, buildingStateKey } from "../lib";
 import { GameBuildingDto } from "lib";
 import { isHttpFailure } from "lib";
 
@@ -42,6 +42,7 @@ function Buildings() {
   const {
     buildings = [],
     buildingCosts = [],
+    buildingProduces = [],
     buildingReqBuildings = [],
     buildingReqTechs = [],
     resources = [],
@@ -209,14 +210,19 @@ function Buildings() {
       };
 
       if (inPlayer?.state !== undefined) {
-        toReturn.state = t(`_game:buildings.states.${inPlayer.state}`);
+        toReturn.state = t(
+          buildingStateKey(
+            inPlayer.state,
+            buildingProduces.some((produces) => produces.entityId === building.id),
+          ),
+        );
         toReturn.realLevel = inPlayer.level;
         toReturn.level = `${t("_accessibility:labels.level")} ${inPlayer.level}`;
       }
 
       return toReturn;
     },
-    [linkedResourcesWithCost, missing, myBuildings, stock, t],
+    [buildingProduces, linkedResourcesWithCost, missing, myBuildings, stock, t],
   );
 
   useEffect(() => {

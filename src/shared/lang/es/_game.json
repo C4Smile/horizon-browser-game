@@ -38,7 +38,8 @@
       "0": "Siendo construido",
       "1": "Operativo",
       "2": "Demolido",
-      "3": "Inactivo"
+      "3": "Inactivo",
+      "producing": "Trabajando"
     },
     "actions": {
       "0": "Construyendo",
