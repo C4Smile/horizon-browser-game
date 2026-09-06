@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
 // providers
@@ -6,6 +6,12 @@ import { useGame } from "providers/Game";
 
 // types
 import { QueueRowProps } from "./types";
+
+/** mm:ss, the shape a player reads without thinking */
+const asClock = (ms: number) => {
+  const total = Math.max(0, Math.round(ms / 1000));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+};
 
 /**
  * QueueRow
@@ -27,38 +33,43 @@ function QueueRow(props: QueueRowProps) {
   }, [collection, entity, gameData, queue]);
 
   const [progress, setProgress] = useState(0);
+  const [remaining, setRemaining] = useState(0);
+
+  const tick = useCallback(() => {
+    const now = Date.now();
+    const end = new Date(endsAt).getTime();
+    const start = new Date(startedAt).getTime();
+    const total = end - start;
+    const elapsed = now - start;
+
+    setRemaining(end - now);
+    if (elapsed < 0) setProgress(0);
+    else if (elapsed > total) setProgress(100);
+    else setProgress((elapsed / total) * 100);
+  }, [startedAt, endsAt]);
 
   useEffect(() => {
-    if (active) {
-      const interval = setInterval(() => {
-        const now = Date.now();
-        const end = new Date(endsAt).getTime();
-        const start = new Date(startedAt).getTime();
-        const totalDuration = end - start;
-        const elapsedTime = now - start;
-
-        if (elapsedTime < 0) setProgress(0);
-        else if (elapsedTime > totalDuration) setProgress(100);
-        else setProgress((elapsedTime / totalDuration) * 100);
-      }, 10000);
-
-      return () => clearInterval(interval);
-    }
-  }, [startedAt, endsAt, active]);
+    // a game day is seconds long: a ten second tick would show a stale bar
+    tick();
+    if (!active) return;
+    const interval = setInterval(tick, 1000);
+    return () => clearInterval(interval);
+  }, [active, tick]);
 
   return (
     <div className="w-full">
-      <div className="text-white flex gap-1 text-sm">
-        <p>{entityData?.name}</p> - <p>{t(`_game:${collection}.actions.${action}`)}</p> -{" "}
-        <p>{Math.round(progress)}%</p>
+      <div className="flex items-baseline gap-2 text-sm">
+        <p className="font-merchant text-base text-sail">{entityData?.name}</p>
+        <p className="text-sail/60">{t(`_game:${collection}.actions.${action}`)}</p>
+        <p className="ml-auto font-merchant text-light-primary tabular-nums">
+          {progress >= 100 ? t("_game:queue.ready") : t("_game:queue.remaining", { time: asClock(remaining) })}
+        </p>
       </div>
-      <div className="w-full h-2 bg-white rounded-lg">
+      <div className="w-full h-1 mt-1 bg-sail/20 rounded-full overflow-hidden">
         <div
-          className="h-2 bg-light-primary rounded-lg transition-all ease-in-out"
-          style={{
-            width: `${progress}%`,
-          }}
-        ></div>
+          className="h-full bg-light-primary transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
+          style={{ width: `${progress}%` }}
+        />
       </div>
     </div>
   );

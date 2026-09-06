@@ -35,6 +35,10 @@ function Resources() {
     queryFn: () => horizonApiClient.Resource.getMyResources(Number(playerId)),
     queryKey: [ReactQueryKeys.Resources, playerId],
     enabled: !!playerId,
+    // the stock is the server's to know: it also charges the daily upkeep, and
+    // a client that only ever adds drifts into showing supplies the player
+    // does not have
+    refetchInterval: 4000,
   });
 
   // the query object is a new reference on every render, its data is not
@@ -43,23 +47,6 @@ function Resources() {
   useEffect(() => {
     if (myResources && !isHttpFailure(myResources)) setResources([...myResources]);
   }, [myResources]);
-
-  useEffect(() => {
-    if (resources.length) {
-      const interval = setInterval(() => {
-        setResources((current) =>
-          current.map((res) => ({
-            ...res,
-            inStock: res.inStock < res.maxCapacity ? res.inStock + res.currentFactor : res.inStock,
-          })),
-        );
-      }, 4000);
-
-      return () => {
-        clearInterval(interval);
-      };
-    }
-  }, [resources.length]);
 
   useEffect(() => {
     if (socket)

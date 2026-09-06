@@ -43,9 +43,9 @@ const Notification = memo(function Notification() {
 
   const notificationClass = useMemo(() => {
     const lNotificationClasses: Record<string, string> = {
-      good: "bg-green-500 text-black",
-      bad: "bg-red-500",
-      ugly: "bg-red-500",
+      good: "bg-success text-white",
+      bad: "bg-error text-white",
+      ugly: "bg-error text-white",
     };
     if (state.length) return lNotificationClasses[state];
     return localState === "" ? lNotificationClasses.bad : lNotificationClasses[localState];

@@ -26,7 +26,11 @@ function Tabs(props: TabsProps) {
             aria-label={t("_accessibility:buttons.openTab.aria", { tab: tab.name })}
             name={tab.name}
             onClick={(e) => onChange(e, tab.id)}
-            className={`whitespace-nowrap ${currentTab === tab.id ? "text-light-primary" : "text-white"}`}
+            className={`whitespace-nowrap font-merchant !rounded-none border-x-0 border-t-0 border-b-2 ${
+              currentTab === tab.id
+                ? "text-light-primary border-light-primary"
+                : "text-sail/70 border-transparent hover:text-sail"
+            }`}
           >
             {tab.name}
           </Button>

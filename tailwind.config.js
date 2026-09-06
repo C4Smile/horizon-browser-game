@@ -5,6 +5,7 @@ export default {
     extend: {
       colors: {
         ocean: "#003366",
+        hull: "#00284f",
         wood: "#8B4513",
         sail: "#F5F5DC",
         gold: "#B8860B",
@@ -26,6 +27,7 @@ export default {
       },
       fontFamily: {
         inter: ["Inter", "sans-serif"],
+        merchant: ["Merchant", "Poppins", "sans-serif"],
       },
       fontSize: {
         xs: ["0.75rem", { lineHeight: "1.5" }],

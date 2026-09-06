@@ -65,5 +65,12 @@
         "aria": "Encola la demolición de {{building}}"
       }
     }
+  },
+  "costs": {
+    "short": "{{resource}}: tienes {{stock}}"
+  },
+  "queue": {
+    "remaining": "listo en {{time}}",
+    "ready": "listo"
   }
 }

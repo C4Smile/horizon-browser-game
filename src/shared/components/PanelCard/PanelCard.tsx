@@ -10,11 +10,27 @@ import { PanelCardProps } from "./types";
 
 /**
  * PanelCard
+ *
+ * Reads like a line in a cargo ledger: what the building is on top, a rule,
+ * and what it costs below, with the orders that spend it alongside.
  * @param props - Props
  * @returns PanelCard component
  */
 function PanelCard(props: PanelCardProps) {
-  const { actions = [], name, description, id, image, costs, state, level, realLevel } = props;
+  const {
+    actions = [],
+    name,
+    description,
+    id,
+    image,
+    costs,
+    state,
+    level,
+    realLevel,
+    stock,
+  } = props;
+
+  const orders = actions.filter((action) => !action.hidden);
 
   return (
     <article id={String(id)} className="flex gap-4">
@@ -23,36 +39,44 @@ function PanelCard(props: PanelCardProps) {
         alt={name}
         width={144}
         height={144}
-        className="w-36 object-cover rounded-lg"
+        className="w-32 h-32 shrink-0 object-cover rounded"
       />
-      <section className="flex flex-col gap-2">
-        <div className="flex gap-2 items-center">
-          <h4 className="text-white text-xl">{name}</h4>
-        </div>
+      <section className="flex flex-col flex-1 min-w-0">
+        <header className="flex items-baseline gap-3">
+          <h4 className="font-merchant font-bold text-2xl leading-none text-sail truncate">
+            {name}
+          </h4>
+          {level || state ? (
+            <p className="ml-auto shrink-0 flex items-baseline gap-2 text-xs">
+              <span className="text-sail/60">{level}</span>
+              {state ? <span className="text-light-primary/90">{state}</span> : null}
+            </p>
+          ) : null}
+        </header>
 
-        <div className="text-white" dangerouslySetInnerHTML={{ __html: description }} />
-        {level || state ? (
-          <div className="flex gap-3">
-            {level ? <p className="text-white text-sm">{level}</p> : null}
-            {state ? <p className="text-white text-sm">{state}</p> : null}
-          </div>
-        ) : null}
-        <ul className="flex gap-5">
-          {costs?.map((cost) => (
-            <li key={cost.id}>
-              <Cost {...cost} level={realLevel} />
-            </li>
-          ))}
-        </ul>
-        <ul className="flex mt-2 gap-5">
-          {actions
-            ?.filter((action) => !action.hidden)
-            ?.map((action) => (
-              <li key={action.id}>
-                <Action {...action} />
+        <div
+          className="mt-2 text-sm leading-snug text-sail/70 line-clamp-3"
+          dangerouslySetInnerHTML={{ __html: description }}
+        />
+
+        <div className="mt-3 pt-3 border-t border-light-primary/25 flex items-center gap-x-5 gap-y-2 flex-wrap">
+          <ul className="flex gap-4">
+            {costs?.map((cost) => (
+              <li key={cost.id}>
+                <Cost {...cost} level={realLevel} stock={stock?.[cost.resourceId]} />
               </li>
             ))}
-        </ul>
+          </ul>
+          {orders.length ? (
+            <ul className="ml-auto flex gap-1">
+              {orders.map((action) => (
+                <li key={action.id}>
+                  <Action {...action} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </section>
     </article>
   );

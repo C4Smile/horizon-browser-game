@@ -38,7 +38,7 @@ function Panel(props: PanelProps) {
       onExitComplete={onExitComplete}
       ariaLabel={t("_accessibility:labels.panel")}
       closeLabel={t("_accessibility:buttons.close")}
-      className="bg-ocean min-w-[350px] max-w-[600px] min-h-[400px] max-h-[95vh] overflow-auto"
+      className="bg-ocean border border-light-primary/20 min-w-[350px] max-w-[600px] min-h-[400px] max-h-[95vh] overflow-auto"
       closeButtonClassName="text-light-primary hover:text-error"
     >
       {children}

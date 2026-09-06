@@ -25,6 +25,8 @@ export type LinkedCostDto = GameResourceRelationshipDto & {
 export type CostProps = LinkedCostDto & {
   /** Level the entity currently sits at, drives the cost multiplier. */
   level?: number;
+  /** What the player holds of this resource, to mark a price they cannot meet. */
+  stock?: number;
 };
 
 export type PanelCardProps = {
@@ -34,9 +36,11 @@ export type PanelCardProps = {
   image: string;
   actions?: ActionProps[];
   costs?: LinkedCostDto[];
-  /** Already translated label, e.g. `State: Working`. */
+  /** Already translated, e.g. `Working`. */
   state?: string;
-  /** Already translated label, e.g. `Level 3`. */
+  /** Already translated, e.g. `Level 3`. */
   level?: string;
   realLevel?: number;
+  /** The player's stock keyed by resource id, to mark prices out of reach. */
+  stock?: Record<number, number>;
 };

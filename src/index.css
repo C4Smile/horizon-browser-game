@@ -3,6 +3,34 @@
 @tailwind utilities;
 
 /*
+ * Merchant is the game's own face (Horizon/Merchant Typeface.zip). Condensed
+ * carries the names and the numbers, which is where a trade game does its
+ * reading; Poppins keeps the prose.
+ */
+@font-face {
+  font-family: "Merchant";
+  src: url("./shared/assets/fonts/Merchant-MediumCondensed.woff2") format("woff2");
+  font-weight: 500;
+  font-stretch: condensed;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Merchant";
+  src: url("./shared/assets/fonts/Merchant-BoldCondensed.woff2") format("woff2");
+  font-weight: 700;
+  font-stretch: condensed;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Merchant";
+  src: url("./shared/assets/fonts/Merchant-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/*
  * @sito/ui reads its palette from these variables, so the library buttons and
  * dialogs wear the horizon colors (tailwind.config.js) instead of the sito brand.
  */

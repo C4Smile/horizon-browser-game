@@ -53,6 +53,12 @@ function Buildings() {
     enabled: !!playerId,
   });
 
+  const playerStock = useQuery({
+    queryFn: () => horizonApiClient.Resource.getMyResources(Number(playerId)),
+    queryKey: [ReactQueryKeys.Resources, playerId],
+    enabled: !!playerId,
+  });
+
   const playerQueue = useQuery({
     queryFn: () => horizonApiClient.Building.getMyQueue(Number(playerId)),
     queryKey: [ReactQueryKeys.BuildingsQueue, playerId],
@@ -125,21 +131,28 @@ function Buildings() {
     });
   }, [buildingCosts, resources]);
 
+  const { data: stockData } = playerStock;
+
+  const stock = useMemo<Record<number, number>>(() => {
+    if (!stockData || isHttpFailure(stockData)) return {};
+    return Object.fromEntries(stockData.map((row) => [row.resourceId, row.inStock]));
+  }, [stockData]);
+
   const prepareBuilding = useCallback(
     (building: GameBuildingDto): PanelCardProps => {
       const costs = linkedResourcesWithCost.filter((b) => b.entityId === building.id);
       const inPlayer = myBuildings.find((b) => b.buildingId === building.id);
-      const toReturn: PanelCardProps = { ...building, costs };
+      const toReturn: PanelCardProps = { ...building, costs, stock };
 
       if (inPlayer?.state !== undefined) {
-        toReturn.state = `${t("_accessibility:labels.state")}: ${t(`_game:buildings.states.${inPlayer.state}`)}`;
+        toReturn.state = t(`_game:buildings.states.${inPlayer.state}`);
         toReturn.realLevel = inPlayer.level;
         toReturn.level = `${t("_accessibility:labels.level")} ${inPlayer.level}`;
       }
 
       return toReturn;
     },
-    [linkedResourcesWithCost, myBuildings, t],
+    [linkedResourcesWithCost, myBuildings, stock, t],
   );
 
   useEffect(() => {
@@ -160,18 +173,20 @@ function Buildings() {
 
   return (
     <>
-      <h3 className="text-light-primary text-3xl mb-3">{t("_game:buildings.title")}</h3>
+      <h3 className="font-merchant font-bold text-light-primary text-3xl mb-4">
+        {t("_game:buildings.title")}
+      </h3>
       <Queue playerQueue={playerQueue} collection="buildings" entity="building" />
       <Tabs
         currentTab={currentTab}
         onChange={(_, value) => setCurrentTab(value)}
         tabs={buildingTypes.map(({ id, name }) => ({ id, name }))}
       />
-      <ul className="flex flex-col gap-5 mt-5">
+      <ul className="mt-5 divide-y divide-sail/10">
         {buildings
           .filter((b) => b.typeId === currentTab)
           .map((b) => (
-            <li key={b.id}>
+            <li key={b.id} className="py-5 first:pt-0 last:pb-0">
               <PanelCard actions={actions(b)} {...prepareBuilding(b)} />
             </li>
           ))}
