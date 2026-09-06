@@ -9,7 +9,9 @@ export type UseEnqueueActionProps = {
   userId?: number;
   buildingAction: BuildingQueueActions;
   icon: IconDefinition;
-  aria: string;
+  /** i18n key, not a translated string: it carries a {{building}} placeholder
+   * that only the row being rendered can fill */
+  ariaKey: string;
   tooltip: string;
 };
 

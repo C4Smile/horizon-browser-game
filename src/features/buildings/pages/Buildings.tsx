@@ -23,7 +23,7 @@ import { Queue } from "../components";
 import { useEnqueueAction } from "../hooks/useEnqueue";
 
 // types
-import { BuildingQueueActions, PlayerBuildingDto } from "../lib";
+import { BuildingQueueActions, BuildingState, PlayerBuildingDto } from "../lib";
 import { GameBuildingDto } from "lib";
 import { isHttpFailure } from "lib";
 
@@ -70,7 +70,7 @@ function Buildings() {
     buildingAction: BuildingQueueActions.Building,
     icon: faHammer,
     tooltip: t("_game:buildings.actions.build.label"),
-    aria: t("_game:buildings.actions.build.aria"),
+    ariaKey: "_game:buildings.actions.build.aria",
   });
 
   const upgrade = useEnqueueAction({
@@ -78,7 +78,7 @@ function Buildings() {
     buildingAction: BuildingQueueActions.Upgrading,
     icon: faUpLong,
     tooltip: t("_game:buildings.actions.upgrade.label"),
-    aria: t("_game:buildings.actions.upgrade.aria"),
+    ariaKey: "_game:buildings.actions.upgrade.aria",
   });
 
   const downgrade = useEnqueueAction({
@@ -86,7 +86,7 @@ function Buildings() {
     buildingAction: BuildingQueueActions.Downgrading,
     icon: faDownLong,
     tooltip: t("_game:buildings.actions.downgrade.label"),
-    aria: t("_game:buildings.actions.downgrade.aria"),
+    ariaKey: "_game:buildings.actions.downgrade.aria",
   });
 
   const demolish = useEnqueueAction({
@@ -94,17 +94,20 @@ function Buildings() {
     buildingAction: BuildingQueueActions.Demolishing,
     icon: faFire,
     tooltip: t("_game:buildings.actions.demolish.label"),
-    aria: t("_game:buildings.actions.demolish.aria"),
+    ariaKey: "_game:buildings.actions.demolish.aria",
   });
 
   const actions = useCallback(
     (row: GameBuildingDto) => {
       const found = myBuildings.find((b) => b.buildingId === row.id);
+      // a building that is still going up takes no orders: the server would
+      // queue an upgrade of a level 0 building
+      const busy = !found || found.state !== BuildingState.Working;
       return [
         build.action(row, !!found),
-        upgrade.action(row, !found),
-        downgrade.action(row, !found || found.level <= 1),
-        demolish.action(row, !found || found.level !== 1),
+        upgrade.action(row, busy),
+        downgrade.action(row, busy || found.level <= 1),
+        demolish.action(row, busy || found.level !== 1),
       ];
     },
     [build, demolish, downgrade, myBuildings, upgrade],

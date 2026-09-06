@@ -24,7 +24,7 @@ import { UseEnqueueActionProps, UseEnqueueActionResult } from "./types";
 export const useEnqueueAction = (props: UseEnqueueActionProps): UseEnqueueActionResult => {
   const { t } = useTranslation();
 
-  const { userId, buildingAction, icon, aria, tooltip } = props;
+  const { userId, buildingAction, icon, ariaKey, tooltip } = props;
 
   const { setNotification } = useNotification();
 
@@ -70,10 +70,10 @@ export const useEnqueueAction = (props: UseEnqueueActionProps): UseEnqueueAction
           <FontAwesomeIcon className="text-xl text-light-primary" icon={isLoading ? faSpinner : icon} />
         ),
         tooltip,
-        aria,
+        aria: t(ariaKey, { building: row.name }),
       };
     },
-    [itemId, mutateFn, buildingAction, icon, tooltip, aria],
+    [itemId, mutateFn, buildingAction, icon, tooltip, ariaKey, t],
   );
 
   return { action };
