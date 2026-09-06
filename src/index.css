@@ -74,9 +74,6 @@
   background: none !important;
 }
 
-.screen {
-  height: calc(100vh - 166px);
-}
 
 input[type="file"] {
   visibility: hidden;

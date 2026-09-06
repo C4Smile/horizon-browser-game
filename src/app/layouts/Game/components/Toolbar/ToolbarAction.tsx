@@ -1,4 +1,4 @@
-import { IconButton } from "@sito/ui";
+import { Button } from "@sito/ui";
 
 // providers
 import { useActionPanel } from "providers/ActionPanel";
@@ -19,15 +19,18 @@ const ToolbarAction = (props: ToolbarActionProps) => {
 
   return (
     <Tooltip content={tooltip}>
-      <IconButton
+      <Button
         id={id}
         type="button"
         onClick={() => setShowPanel(id)}
         aria-label={aria}
         variant="text"
-        size="lg"
-        icon={<img className="w-8 h-8 rounded-lg object-cover" src={image} alt={name} />}
-      />
+        className="!p-1"
+      >
+        {/* a Button rather than an IconButton: that one squares the art into
+            its icon box and crops the wider pieces */}
+        <img className="h-10 w-auto rounded-lg" src={image} alt={name} />
+      </Button>
     </Tooltip>
   );
 };

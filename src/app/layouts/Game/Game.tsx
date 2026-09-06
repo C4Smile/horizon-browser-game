@@ -31,10 +31,10 @@ const Game = () => {
   return (
     <SocketProvider>
       <ActionPanelProvider>
-        <div className="min-h-screen flex flex-col bg-ocean text-sail">
+        <div className="h-screen flex flex-col overflow-hidden bg-ocean text-sail">
           <Header />
 
-          <main className="screen overflow-y-auto">
+          <main className="flex-1 min-h-0 overflow-y-auto">
             <Outlet />
           </main>
           <Footer />
