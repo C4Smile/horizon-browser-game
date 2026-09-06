@@ -1,6 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { Dialog, DialogActions } from "@sito/ui";
 
+// icons
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faClose } from "@fortawesome/free-solid-svg-icons";
+
 // types
 import { FormDialogProps } from "./types";
 
@@ -23,6 +27,8 @@ function FormDialog(props: FormDialogProps) {
       title={title}
       ariaLabel={title ? undefined : t("_accessibility:labels.form")}
       className="min-w-80"
+      closeLabel={t("_accessibility:buttons.close")}
+      closeIcon={<FontAwesomeIcon icon={faClose} />}
     >
       {children}
       <DialogActions

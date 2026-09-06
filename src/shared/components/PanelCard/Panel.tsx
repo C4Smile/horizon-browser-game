@@ -2,6 +2,10 @@ import { useCallback, useEffect } from "react";
 import { Dialog, useDialog } from "@sito/ui";
 import { useTranslation } from "react-i18next";
 
+// icons
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faClose } from "@fortawesome/free-solid-svg-icons";
+
 // providers
 import { useActionPanel } from "providers/ActionPanel";
 
@@ -38,8 +42,10 @@ function Panel(props: PanelProps) {
       onExitComplete={onExitComplete}
       ariaLabel={t("_accessibility:labels.panel")}
       closeLabel={t("_accessibility:buttons.close")}
+      closeIcon={<FontAwesomeIcon icon={faClose} />}
       className="bg-ocean border border-light-primary/20 min-w-[350px] max-w-[600px] min-h-[400px] max-h-[95vh] overflow-auto"
-      closeButtonClassName="text-light-primary hover:text-error"
+      // the library paints its close in error red; closing a panel is not a danger
+      closeButtonClassName="!text-light-primary hover:!text-error"
     >
       {children}
     </Dialog>
