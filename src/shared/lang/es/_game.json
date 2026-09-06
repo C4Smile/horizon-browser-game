@@ -36,7 +36,7 @@
     "title": "Edificios",
     "states": {
       "0": "Siendo construido",
-      "1": "Trabajando",
+      "1": "Operativo",
       "2": "Demolido",
       "3": "Inactivo"
     },
