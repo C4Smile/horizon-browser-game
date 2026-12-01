@@ -1,106 +1,68 @@
-/* eslint-disable no-undef */
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  darkMode: "class",
+export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
-    colors: {
-      white: "#f0f0f0",
-      "white-hover": "#c2c7cc",
-      "dark-hover": "#636362",
-      "placeholder-dark": "#636362",
-      "dark-background2": "#222222",
-      "dark-background": "#1b1b1b",
-      "light-background2": "#f0f0f0",
-      "light-background": "#e3e3e3",
-      primary: "#333399",
-      plight: "#444499",
-      pdark: "#000059",
-      secondary: "#f50057",
-      slight: "#f73378",
-      sdark: "#ab003c",
-      "pdark-hover-full": "#000059dd",
-      "pdark-hover": "#00005939",
-      "p2dark-hover": "#00005970",
-      "dark-drawer-background": "#222222ce",
-      "light-drawer-background": "#e3e3e3ce",
-      error: "#CC0000",
-      warning: "#FF8800",
-      success: "#007733",
-      info: "#0099CC",
-    },
     extend: {
+      colors: {
+        ocean: "#003366",
+        hull: "#00284f",
+        wood: "#8B4513",
+        sail: "#F5F5DC",
+        gold: "#B8860B",
+        primary: "#B8860B",
+        "light-primary": "#c69e3b",
+        dark: "#2B2926",
+        warning: "#fef08a",
+        success: "#16a34a",
+        error: "#ff0033",
+        // the same warning, legible over the ocean ground (5:1 against #003366)
+        "error-light": "#ff7a86",
+      },
+      boxShadow: {
+        DEFAULT: "0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.02)",
+        md: "0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.02)",
+        lg: "0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.01)",
+        xl: "0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.01)",
+      },
+      outline: {
+        blue: "2px solid rgba(0, 112, 244, 0.5)",
+      },
+      fontFamily: {
+        inter: ["Inter", "sans-serif"],
+        merchant: ["Merchant", "Poppins", "sans-serif"],
+      },
       fontSize: {
-        body: "1rem",
-        h3: "calc(20px + 39 * ((100vw - 320px)/1680))",
-        h4: "calc(18px + 30 * ((100vw - 320px)/1680))",
-        h5: "calc(15px + 20 * ((100vw - 320px)/1680))",
-        h6: "calc(14px + 15 * ((100vw - 320px)/1680))",
-        footer: "13px",
-        sctitle: "14px",
-        stars: "12px",
+        xs: ["0.75rem", { lineHeight: "1.5" }],
+        sm: ["0.875rem", { lineHeight: "1.5715" }],
+        base: ["1rem", { lineHeight: "1.5", letterSpacing: "-0.01em" }],
+        lg: ["1.125rem", { lineHeight: "1.5", letterSpacing: "-0.01em" }],
+        xl: ["1.25rem", { lineHeight: "1.5", letterSpacing: "-0.01em" }],
+        "2xl": ["1.5rem", { lineHeight: "1.33", letterSpacing: "-0.01em" }],
+        "3xl": ["1.88rem", { lineHeight: "1.33", letterSpacing: "-0.01em" }],
+        "4xl": ["2.25rem", { lineHeight: "1.25", letterSpacing: "-0.02em" }],
+        "5xl": ["3rem", { lineHeight: "1.25", letterSpacing: "-0.02em" }],
+        "6xl": ["3.75rem", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
       },
-      top: {
-        list: "75px",
-      },
-      marginTop: {
-        small: "5px",
-      },
-      borderRadius: {
-        scard: "15px",
-        button: "30px",
-        circle: "100%",
-      },
-      gap: {
-        small: "10px",
-        basic: "20px",
-        medium: "40px",
-      },
-      padding: {
-        button: "5px 20px",
-        error: "3rem",
-        navbar: "20px",
-      },
-      minHeight: {
-        12: "3rem",
-      },
-      height: {
-        400: "400px",
-        "90vh": "90vh",
-        "80vh": "80vh",
-        navbar: "60px",
-        viewport: "100vh",
-        scard: "180px", // small card
-        icon: "35px",
-      },
-      display: {
-        none: "none",
-      },
-
-      maxHeight: {
-        400: "400px",
-        viewport: "100vh",
-        scard: "180px",
-      },
-      minWidth: {
-        "small-th": "70px",
-        large: "200px",
-      },
-      width: {
-        99: "99%",
-        icon: "35px",
-        half: "50%",
-        "80per": "80%",
-        viewport: "100vw",
-        scard: "180px",
-        "small-th": "70px",
-        large: "200px",
-      },
-      maxWidth: {
-        scard: "180px",
+      screens: {
+        xs: "480px",
       },
       borderWidth: {
-        1: "1px",
+        3: "3px",
+      },
+      minWidth: {
+        36: "9rem",
+        44: "11rem",
+        56: "14rem",
+        60: "15rem",
+        72: "18rem",
+        80: "20rem",
+      },
+      maxWidth: {
+        "8xl": "88rem",
+        "9xl": "96rem",
+      },
+      zIndex: {
+        60: "60",
       },
     },
   },

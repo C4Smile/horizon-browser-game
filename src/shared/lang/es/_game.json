@@ -1,0 +1,103 @@
+{
+  "actions": {
+    "buildings": {
+      "name": "Construir",
+      "id": 0,
+      "tooltip": "Abre el panel para construir edificios.",
+      "aria": "Abrir el diálogo para construir"
+    },
+    "ships": {
+      "name": "Astillero",
+      "id": 1,
+      "tooltip": "Accede al astillero para construir y reparar barcos.",
+      "aria": "Abrir el diálogo para astillero"
+    },
+    "techs": {
+      "name": "Academia",
+      "id": 2,
+      "tooltip": "Accede a la academia para investigar nuevas tecnologías.",
+      "aria": "Abrir el diálogo para la academia"
+    },
+    "guns": {
+      "name": "Armería",
+      "id": 3,
+      "tooltip": "Accede a la armería para crear armas.",
+      "aria": "Abrir el diálogo para la armería"
+    }
+  },
+  "buildings": {
+    "notifications": {
+      "completed": "{{building}} ya está lista",
+      "201": "Encolado correctamente",
+      "406": "No hay suficientes recursos",
+      "409": "Cola de edificios llena",
+      "412": "Todavía no cumples los requisitos"
+    },
+    "title": "Edificios",
+    "states": {
+      "0": "Siendo construido",
+      "1": "Operativo",
+      "2": "Demolido",
+      "3": "Inactivo",
+      "producing": "Trabajando"
+    },
+    "actions": {
+      "0": "Construyendo",
+      "1": "Ampliando",
+      "2": "Reduciendo",
+      "3": "Demoliendo",
+      "build": {
+        "label": "Construir",
+        "name": "construir",
+        "aria": "Encola la construccion de {{building}}"
+      },
+      "upgrade": {
+        "label": "Ampliar",
+        "name": "construir",
+        "aria": "Encola la ampliación de {{building}}"
+      },
+      "downgrade": {
+        "label": "Reducir",
+        "name": "reducir",
+        "aria": "Encola la reducción de {{building}}"
+      },
+      "demolish": {
+        "label": "Demoler",
+        "name": "demoler",
+        "aria": "Encola la demolición de {{building}}"
+      }
+    },
+    "duration": "{{days}} días",
+    "requires": {
+      "building": "Necesita {{building}} nivel {{level}}",
+      "tech": "Necesita {{tech}} nivel {{level}}"
+    }
+  },
+  "costs": {
+    "short": "{{resource}}: tienes {{stock}}"
+  },
+  "queue": {
+    "remaining": "listo en {{time}}",
+    "ready": "listo",
+    "drop": "Quitar {{entity}} de la cola",
+    "waiting": "en espera"
+  },
+  "ships": {
+    "empty": {
+      "title": "Astillero",
+      "hint": "Aquí botarás barcos cuando el astillero esté en pie y el servidor sepa construirlos. Todavía no."
+    }
+  },
+  "techs": {
+    "empty": {
+      "title": "Academia",
+      "hint": "Las investigaciones se abrirán aquí. De momento el catálogo existe, pero nadie las encola."
+    }
+  },
+  "forge": {
+    "empty": {
+      "title": "Armería",
+      "hint": "Los cañones se fabricarán en tandas desde esta pantalla. Aún no está conectada."
+    }
+  }
+}
