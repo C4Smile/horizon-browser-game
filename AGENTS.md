@@ -8,6 +8,7 @@ Cliente del juego (React + Vite + TypeScript, usa `@sito/ui`). Habla con `horizo
 
 - `pnpm dev` · `pnpm build` · `pnpm lint` · `pnpm type-check` · `pnpm format`
 - Código agrupado por feature en `src/`.
+- Antes de cambiar código, leer `ARCHITECTURE_RULES.md`: sus reglas son obligatorias.
 
 ## Trabajo en equipo (Claude Code y Codex)
 
